@@ -1,4 +1,4 @@
-from django.urls import path 
+from django.urls import path, reverse_lazy 
 from .views import CustomLoginView,  RegisterView, CustomPasswordResetView, CustomPasswordResetConfirmView; 
 from django.contrib.auth import views as auth_views
 
@@ -7,6 +7,7 @@ app_name = "userauth"
 
 urlpatterns = [
    path("", CustomLoginView.as_view(), name="login"),
+   path("logout/", auth_views.LogoutView.as_view(next_page=reverse_lazy("userauth:login")), name="logout"),
    path("register/", RegisterView.as_view(), name = "register"),
      path('password-reset/', CustomPasswordResetView.as_view(), name='password_reset'),
     path('password-reset/done/',
