@@ -16,7 +16,7 @@
 
     .product-image-wrapper {
         width: 100%;
-        max-width: 650px;
+        max-width: 800px;
         aspect-ratio: 4 / 5;
         background: #f8f8f8;
         border-radius: 12px;
@@ -86,12 +86,14 @@
     }
     .color-image-option {
     display: inline-flex;
-    width: 75px;
-    height: 75px;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
     padding: 3px;
     margin: 5px;
     border: 1px solid #ddd;
-    border-radius: 8px;
+    border-radius: 50%;
     overflow: hidden;
     text-decoration: none;
 }
@@ -99,12 +101,14 @@
 .color-image-option img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 .color-image-option.selected {
     border: 2px solid #222;
 }
+.price-cents { font-size: 0.65em; }
 </style>
 
 <div class="container-fluid px-2 py-3">
@@ -112,7 +116,7 @@
         <div class="row g-4">
 
             <!-- LEFT SIDE: PRODUCT IMAGES -->
-            <div class="col-12 col-lg-6">
+            <div class="col-12 col-lg-7">
 
                 <div class="d-flex flex-column flex-md-row
                             align-items-center align-items-md-start">
@@ -183,12 +187,9 @@
             </div>
 
             <!-- RIGHT SIDE: PRODUCT DETAILS -->
-            <div class="col-12 col-lg-6">
+            <div class="col-12 col-lg-5">
                 <div class="right-panel pt-3">
 
-                    <h2 class="fs-4 fw-semibold mb-3">
-                        {{ product.product_name }}
-                    </h2>
 
                     <p class="small">
                         {{ product.description }}
@@ -196,8 +197,9 @@
 
                    <div class="d-flex align-items-center gap-3">
                         <h3 class="text-dark mb-0"
-                            style="font-size: 23px; font-weight: 500;">
-                            {{ product.price }}€
+                            style="font-size: 30px; font-weight: 800;">
+                            {% with price=product.price|floatformat:2 %}{{ price|slice:":-3" }}
+                            <span class="price-cents">{{ price|slice:"-3:" }}</span>{% endwith %}€
                         </h3>
 
                         <span class="small fw-normal">
@@ -278,6 +280,7 @@
 
 
                     </div>
+                    
 
                     <!-- ADD TO CART -->
                             <form method="post" action="#">

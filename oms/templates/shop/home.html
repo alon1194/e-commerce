@@ -74,6 +74,7 @@
 }
 
 
+.price-cents { font-size: 0.65em; }
 </style>
 
 
@@ -101,7 +102,7 @@
                     </h5>
                      </div>
                     <p  class ="d-flex align-items-start" style = " color: #0c0c0c; font-size: 1rem; font-weight: 600;">
-                        {{ product.price }}€</p>
+                        {% with price=product.price|floatformat:2 %}{{ price|slice:":-3" }}<span class="price-cents">{{ price|slice:"-3:" }}</span>{% endwith %}€</p>
                
 
             </div>
@@ -138,7 +139,7 @@
                     </h5>
                      </div>
                     <p  class ="d-flex align-items-start" style = " color: #0c0c0c; font-size: 1rem; font-weight: 600;">
-                        {{ product.price }}€</p>
+                        {% with price=product.price|floatformat:2 %}{{ price|slice:":-3" }}<span class="price-cents">{{ price|slice:"-3:" }}</span>{% endwith %}€</p>
                
 
             </div>

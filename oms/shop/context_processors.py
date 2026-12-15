@@ -1,6 +1,8 @@
-from .models import Custumer
+from .models import Custumer, Category
 
 def profile_data(request):
+
+    context = {"header_categories": Category.objects.order_by("category_name")}
 
     if request.user.is_authenticated:
 
@@ -8,8 +10,6 @@ def profile_data(request):
             user=request.user
         )
 
-        return {
-            "profile": profile
-        }
+        context["profile"] = profile
 
-    return {}
+    return context
