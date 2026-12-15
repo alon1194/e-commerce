@@ -203,6 +203,19 @@ body{
     gap:0;
 }
 
+.category-menu {
+    position: relative;
+}
+
+@media (hover: hover) {
+    .category-menu:hover > .dropdown-menu {
+        display: block;
+        top: 100%;
+        left: 0;
+        margin-top: 0;
+    }
+}
+
 .category-menu .btn{
     border:none;
     background:transparent;
@@ -248,10 +261,11 @@ body{
         </button>
 
         <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Home & Kitchen</a></li>
-            <li><a class="dropdown-item" href="#">Men's Clothing</a></li>
-            <li><a class="dropdown-item" href="#">Women's Clothing</a></li>
-            <li><a class="dropdown-item" href="#">Shoes</a></li>
+            {% for category in header_categories %}
+            <li><span class="dropdown-item">{{ category.category_name }}</span></li>
+            {% empty %}
+            <li><span class="dropdown-item text-muted">No categories yet</span></li>
+            {% endfor %}
         </ul>
     </div>
     <a href="#" class="best-selling-btn">

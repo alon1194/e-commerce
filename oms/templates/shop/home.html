@@ -13,13 +13,9 @@
 .product-card {
     padding: 12px;
     border-radius: 12px;
-    transition: all 0.3s ease;
-    cursor: pointer;
 }
 
-
-.product-card:hover {
-    background: #fff;
+.image-container:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 24px rgba(0,0,0,.15);
 }
@@ -31,6 +27,7 @@
     overflow: hidden;
     border-radius: 10px;
     background: #f5f2f2;
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .image-container img {
@@ -41,7 +38,7 @@
 }
 
 
-.product-card:hover .image-container img {
+.image-container:hover img {
     transform: scale(1.05);
 }
 
@@ -59,6 +56,17 @@
     text-overflow: ellipsis;
 }
 
+.product-description a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-description a:hover,
+.product-description a:focus-visible {
+    color: #000;
+    text-decoration: underline;
+}
+
 .product-price {
     color: #0c0c0c;
     font-size: 1rem;
@@ -66,6 +74,7 @@
 }
 
 
+.price-cents { font-size: 0.65em; }
 </style>
 
 
@@ -89,11 +98,11 @@
 
                 <div class="product-info  d-flex align-items-start">
                    <h5 class="product-description">
-                        {{ product.description }}
+                        <a href="{% url 'shop:Product' product.pk %}">{{ product.description }}</a>
                     </h5>
                      </div>
                     <p  class ="d-flex align-items-start" style = " color: #0c0c0c; font-size: 1rem; font-weight: 600;">
-                        {{ product.price }}€</p>
+                        {% with price=product.price|floatformat:2 %}{{ price|slice:":-3" }}<span class="price-cents">{{ price|slice:"-3:" }}</span>{% endwith %}€</p>
                
 
             </div>
@@ -126,11 +135,11 @@
 
                 <div class="product-info  d-flex align-items-start">
                    <h5 class="product-description">
-                        {{ product.description }}
+                        <a href="{% url 'shop:Product' product.pk %}">{{ product.description }}</a>
                     </h5>
                      </div>
                     <p  class ="d-flex align-items-start" style = " color: #0c0c0c; font-size: 1rem; font-weight: 600;">
-                        {{ product.price }}€</p>
+                        {% with price=product.price|floatformat:2 %}{{ price|slice:":-3" }}<span class="price-cents">{{ price|slice:"-3:" }}</span>{% endwith %}€</p>
                
 
             </div>
